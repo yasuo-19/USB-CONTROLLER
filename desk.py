@@ -73,7 +73,7 @@ def start():
                 nonlocal bound
                 # The upstream service listens separately from our TLS endpoint.
                 check = """$ErrorActionPreference='Stop'
-$r=@(Get-NetFirewallRule -PolicyStore ActiveStore -DisplayName Wasla-Isolate-USBIP | Where-Object { $_.Enabled -eq 'True' -and $_.Direction -eq 'Inbound' -and $_.Action -eq 'Block' -and $_.Profile -eq 'Any' })
+$r=@(Get-NetFirewallRule -PolicyStore ActiveStore -DisplayName USB-Controller-Isolate-USBIP | Where-Object { $_.Enabled -eq 'True' -and $_.Direction -eq 'Inbound' -and $_.Action -eq 'Block' -and $_.Profile -eq 'Any' })
 if ($r.Count -ne 1) { exit 1 }
 $p=$r | Get-NetFirewallPortFilter
 if ($p.Protocol -ne 'TCP' -or $p.LocalPort -ne '3240') { exit 1 }

@@ -1,12 +1,12 @@
 # USB CONTROLLER
-برنامج حر لمشاركة هاتف واحد بين حاسوبين. افتح التطبيق عند الحاجة وأنهِ الجلسة من أي طرف. عند تغيّر وضع الهاتف تنتهي الوصلة. حدّث قائمة الأجهزة واختر الوضع الجديد وأرسل رمزاً جديداً.
+برنامج حر لمشاركة هاتف واحد بين حاسوبين. افتح التطبيق عند الحاجة وأنهِ الجلسة من أي طرف. عند تغيّر وضع الهاتف تنتهي الجلسة. حدّث قائمة الأجهزة واختر الوضع الجديد وأرسل رمزاً جديداً.
 
 ## التثبيت
 استخدم Windows x64 وPython 3.11 أو أحدث مع Tk. على جهاز الزبون ثبّت [usbipd-win](https://github.com/dorssel/usbipd-win) من الإصدار الرسمي (GPL-3.0). على جهاز الفني ثبّت [usbip-win2](https://github.com/vadimgrn/usbip-win2) (BSD-2-Clause) في المسار الافتراضي. يذكر المطوّر أن تعريفاته موقعة وأنها تدعم Windows 10 x64 1903 فأحدث. استخدم مثبتاً يقبله Windows مع بقاء فرض توقيع التعريفات مفعلاً. التعريفات غير مضمّنة.
 
 على جهاز الزبون شغّل PowerShell كمسؤول ونفّذ التالي قبل المشاركة لمنع الاتصال المباشر بخدمة USB/IP عبر الشبكة. أبقِ جدار الحماية مفعلاً لكل ملفات تعريف الشبكة. خصّص الحاسوب لهذه الخدمة وتأكد من عدم وجود قواعد مشاركة تلقائية في usbipd.
 ```powershell
-New-NetFirewallRule -DisplayName Wasla-Isolate-USBIP -Direction Inbound -Action Block -Protocol TCP -LocalPort 3240 -Profile Any
+New-NetFirewallRule -DisplayName USB-Controller-Isolate-USBIP -Direction Inbound -Action Block -Protocol TCP -LocalPort 3240 -Profile Any
 ```
 
 ## الاتصال والتشفير
