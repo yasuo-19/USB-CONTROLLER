@@ -23,7 +23,7 @@ def devices():
     return {d["BusId"]:d for d in json.loads(run("state"))["Devices"] if d.get("BusId") and not d.get("PersistedGuid")}
 
 root = tk.Tk()
-root.title("وصلة | USB")
+root.title("USB CONTROLLER")
 root.geometry("620x440")
 style = ttk.Style(root)
 style.theme_use("clam")
@@ -32,7 +32,7 @@ style.configure("Primary.TButton", background="#146758", foreground="white", pad
 style.map("Primary.TButton", background=[("active","#105247")])
 panel = ttk.Frame(root,padding=28)
 panel.pack(fill="both",expand=True)
-ttk.Label(panel,text="وصلة   /   "+("مشاركة جهاز" if customer else "محطة الفني"),font=("Segoe UI",22,"bold")).pack(anchor="e",pady=12)
+ttk.Label(panel,text="USB CONTROLLER   /   "+("مشاركة جهاز" if customer else "محطة الفني"),font=("Segoe UI",22,"bold")).pack(anchor="e",pady=12)
 ttk.Label(panel,text="عنوان الاستماع المحلي" if customer else "اسم مضيف الزبون أو الوسيط").pack(anchor="e")
 host = ttk.Entry(panel)
 host.insert(0,"127.0.0.1" if customer else "localhost")
